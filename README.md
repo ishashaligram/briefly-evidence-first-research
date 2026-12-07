@@ -6,7 +6,7 @@ Briefly turns an open-ended market question into a one-page, decision-grade brie
 
 ## Product demo
 
-[▶ Watch the two-minute product demo](https://1drv.ms/v/c/23115115f416c398/IQBFhZA_7mgoRJb7LFJTKDuHAQpo6Th-oeT5HIWlzmH9DXs?e=dG3IwL)
+[▶ Watch the two-minute muted product demo](https://1drv.ms/v/c/23115115f416c398/IQCJoL_cAdLWTZanAmHnprVEAZXCsMaZhu5bzePrzqYqab8?e=ekfqKP)
 
 The recording is intentionally understandable without narration. Follow the workflow below alongside the muted demo.
 
