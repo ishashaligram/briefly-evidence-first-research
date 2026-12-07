@@ -4,6 +4,40 @@ Briefly turns an open-ended market question into a one-page, decision-grade brie
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6) ![Tests](https://img.shields.io/badge/evaluation-20_cases-0b6b53) ![Responsible AI](https://img.shields.io/badge/human_approval-required-c27a1a)
 
+## Product demo
+
+[▶ Watch the two-minute demo](https://github.com/ishashaligram/briefly-evidence-first-research/releases/latest/download/briefly-demo.mp4)
+
+![Briefly evidence-first research workspace](docs/screenshots/01-workspace-hero.png)
+
+## Product walkthrough
+
+### Reproducible market analytics
+
+128 seeded demonstration observations surface quarterly momentum, segment mix and confidence composition without presenting synthetic values as real-world facts.
+
+![India EV pulse analytics dashboard](docs/screenshots/02-market-analytics.png)
+
+### Decision-scoped research
+
+Analysts define the market, geography, time horizon and decision objective before research begins.
+
+<p align="center">
+  <img src="docs/screenshots/03-research-form.png" width="520" alt="Decision-scoped research form" />
+</p>
+
+### Claim-level evidence brief
+
+Each factual or numerical claim maps to a source, while confidence, verification state, recommendations, risks and methodology remain visible.
+
+![One-page evidence-backed market brief](docs/screenshots/04-evidence-brief.png)
+
+### Human review workflow
+
+Separate analyst and reviewer views keep approval human-led and expose unresolved evidence before publication.
+
+![Reviewer dashboard and evidence analytics](docs/screenshots/05-reviewer-dashboard.png)
+
 ## Why this stands out
 
 - **Claim-level evidence ledger** — citations sit beside the claim they support, not in an untraceable bibliography.
