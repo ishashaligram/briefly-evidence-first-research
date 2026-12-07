@@ -6,7 +6,7 @@ Briefly turns an open-ended market question into a one-page, decision-grade brie
 
 ## Product demo
 
-[▶ Watch the two-minute demo](https://github.com/ishashaligram/briefly-evidence-first-research/releases/latest/download/briefly-demo.mp4)
+[▶ Watch the two-minute product demo](https://1drv.ms/v/c/23115115f416c398/IQBFhZA_7mgoRJb7LFJTKDuHAQpo6Th-oeT5HIWlzmH9DXs?e=dG3IwL)
 
 ![Briefly evidence-first research workspace](docs/screenshots/01-workspace-hero.png)
 
