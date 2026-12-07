@@ -8,6 +8,38 @@ Briefly turns an open-ended market question into a one-page, decision-grade brie
 
 [▶ Watch the two-minute product demo](https://1drv.ms/v/c/23115115f416c398/IQBFhZA_7mgoRJb7LFJTKDuHAQpo6Th-oeT5HIWlzmH9DXs?e=dG3IwL)
 
+The recording is intentionally understandable without narration. Follow the workflow below alongside the muted demo.
+
+### Demo workflow
+
+```mermaid
+flowchart LR
+    A[1. Open workspace] --> B[2. Inspect market analytics]
+    B --> C[3. Frame a research decision]
+    C --> D[4. Review the evidence brief]
+    D --> E[5. Switch to reviewer mode]
+
+    A:::screen
+    B:::analysis
+    C:::action
+    D:::evidence
+    E:::review
+
+    classDef screen fill:#15211d,stroke:#51e5b4,color:#ffffff
+    classDef analysis fill:#15211d,stroke:#c9ff65,color:#ffffff
+    classDef action fill:#15211d,stroke:#51e5b4,color:#ffffff
+    classDef evidence fill:#f3f0e8,stroke:#17201d,color:#17201d
+    classDef review fill:#fb6e52,stroke:#fb6e52,color:#111111
+```
+
+| Step | On-screen action | What it demonstrates |
+|---:|---|---|
+| **1** | Open the **Workspace** dashboard | Evidence protocol, trust index, active briefs and citation coverage are visible immediately. |
+| **2** | Scroll through **India EV pulse** | A clearly labelled seeded dataset surfaces quarterly momentum, segment mix and evidence composition. |
+| **3** | Open **Start intelligence run** | Research is scoped by market, geography, time horizon and a decision objective before generation. The demo does not submit a live API request. |
+| **4** | Open the prepared **Field report** | Claim-level citations, confidence, verification flags, recommendations, risks, sources and methodology remain together in one auditable brief. |
+| **5** | Switch from **Analyst** to **Reviewer** | Human responsibility is explicit; unresolved evidence remains visible before approval or publication. |
+
 ![Briefly evidence-first research workspace](docs/screenshots/01-workspace-hero.png)
 
 ## Product walkthrough
