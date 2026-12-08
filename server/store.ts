@@ -1,31 +1,59 @@
-import Database from 'better-sqlite3';
-import { mkdirSync } from 'node:fs';
+import { neon } from '@neondatabase/serverless';
 import type { AuditEvent, Brief } from '../src/types.ts';
 import { demoBrief } from './demo.ts';
 
-mkdirSync('data', { recursive: true });
-const db = new Database('data/briefly.db');
-db.exec(`CREATE TABLE IF NOT EXISTS briefs (id TEXT PRIMARY KEY, payload TEXT NOT NULL, updated_at TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, brief_id TEXT NOT NULL, action TEXT NOT NULL, actor TEXT NOT NULL, created_at TEXT NOT NULL);`);
+const databaseUrl = process.env.DATABASE_URL;
+if (!databaseUrl) throw new Error('DATABASE_URL is required. Connect a Neon Postgres database in Vercel or set it in .env.');
 
-if (!db.prepare('SELECT id FROM briefs WHERE id = ?').get(demoBrief.id)) {
-  db.prepare('INSERT INTO briefs VALUES (?, ?, ?)').run(demoBrief.id, JSON.stringify(demoBrief), demoBrief.updatedAt);
-  db.prepare('INSERT INTO audit (brief_id, action, actor, created_at) VALUES (?, ?, ?, ?)').run(demoBrief.id, 'Created evidence-backed draft', demoBrief.author, demoBrief.createdAt);
+const sql = neon(databaseUrl);
+let initialization: Promise<void> | undefined;
+
+function initialize() {
+  if (!initialization) {
+    initialization = (async () => {
+      await sql`CREATE TABLE IF NOT EXISTS briefs (id TEXT PRIMARY KEY, payload JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL)`;
+      await sql`CREATE TABLE IF NOT EXISTS audit (id BIGSERIAL PRIMARY KEY, brief_id TEXT NOT NULL, action TEXT NOT NULL, actor TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL)`;
+      const existing = await sql`SELECT id FROM briefs WHERE id = ${demoBrief.id} LIMIT 1`;
+      if (!existing.length) {
+        await sql`INSERT INTO briefs (id, payload, updated_at) VALUES (${demoBrief.id}, ${JSON.stringify(demoBrief)}::jsonb, ${demoBrief.updatedAt})`;
+        await sql`INSERT INTO audit (brief_id, action, actor, created_at) VALUES (${demoBrief.id}, 'Created evidence-backed draft', ${demoBrief.author}, ${demoBrief.createdAt})`;
+      }
+    })();
+  }
+  return initialization;
 }
 
-export function listBriefs(): Brief[] {
-  return (db.prepare('SELECT payload FROM briefs ORDER BY updated_at DESC').all() as { payload: string }[]).map(r => JSON.parse(r.payload) as Brief);
+export async function listBriefs(): Promise<Brief[]> {
+  await initialize();
+  const rows = await sql`SELECT payload FROM briefs ORDER BY updated_at DESC`;
+  return rows.map((row) => row.payload as Brief);
 }
-export function getBrief(id: string): Brief | undefined {
-  const row = db.prepare('SELECT payload FROM briefs WHERE id = ?').get(id) as { payload: string } | undefined;
-  return row ? JSON.parse(row.payload) as Brief : undefined;
+
+export async function getBrief(id: string): Promise<Brief | undefined> {
+  await initialize();
+  const rows = await sql`SELECT payload FROM briefs WHERE id = ${id} LIMIT 1`;
+  return rows[0]?.payload as Brief | undefined;
 }
-export function saveBrief(brief: Brief, action: string, actor: string): Brief {
+
+export async function saveBrief(brief: Brief, action: string, actor: string): Promise<Brief> {
+  await initialize();
   brief.updatedAt = new Date().toISOString();
-  db.prepare('INSERT INTO briefs VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload, updated_at=excluded.updated_at').run(brief.id, JSON.stringify(brief), brief.updatedAt);
-  db.prepare('INSERT INTO audit (brief_id, action, actor, created_at) VALUES (?, ?, ?, ?)').run(brief.id, action, actor, brief.updatedAt);
+  await sql.transaction([
+    sql`INSERT INTO briefs (id, payload, updated_at) VALUES (${brief.id}, ${JSON.stringify(brief)}::jsonb, ${brief.updatedAt})
+      ON CONFLICT (id) DO UPDATE SET payload = EXCLUDED.payload, updated_at = EXCLUDED.updated_at`,
+    sql`INSERT INTO audit (brief_id, action, actor, created_at) VALUES (${brief.id}, ${action}, ${actor}, ${brief.updatedAt})`,
+  ]);
   return brief;
 }
-export function getAudit(id: string): AuditEvent[] {
-  return db.prepare('SELECT id, brief_id as briefId, action, actor, created_at as createdAt FROM audit WHERE brief_id = ? ORDER BY id DESC').all(id) as AuditEvent[];
+
+export async function getAudit(id: string): Promise<AuditEvent[]> {
+  await initialize();
+  const rows = await sql`SELECT id, brief_id, action, actor, created_at FROM audit WHERE brief_id = ${id} ORDER BY id DESC`;
+  return rows.map((row) => ({
+    id: Number(row.id),
+    briefId: String(row.brief_id),
+    action: String(row.action),
+    actor: String(row.actor),
+    createdAt: new Date(String(row.created_at)).toISOString(),
+  }));
 }
