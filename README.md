@@ -1,5 +1,7 @@
 # Briefly — evidence-first research studio
 
+🚀 **[Open the live application](https://briefly-evidence-first-research.vercel.app)**
+
 Briefly turns an open-ended market question into a one-page, decision-grade brief. Unlike a generic AI summary, every factual claim is attached to a source, source quality is visible, uncertainty is flagged, and a reviewer must approve the brief before publication.
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6) ![Tests](https://img.shields.io/badge/evaluation-20_cases-0b6b53) ![Responsible AI](https://img.shields.io/badge/human_approval-required-c27a1a)
@@ -76,7 +78,7 @@ Separate analyst and reviewer views keep approval human-led and expose unresolve
 - **Source discipline** — primary, authoritative and secondary sources are labelled; unsupported claims remain visible.
 - **Human-in-the-loop workflow** — analyst and reviewer roles, review queue, blocked approval when claims need attention, and an audit trail.
 - **Decision-ready output** — executive view, recommendations, opportunities, risks and an A4 one-page PDF export.
-- **Real product behaviour** — persistent SQLite data, schema validation, safe errors, demo mode and optional live web research.
+- **Real product behaviour** — persistent Neon Postgres data, schema validation, safe errors, demo mode and optional live web research.
 - **Evaluation, not vibes** — 20 adversarial acceptance cases covering grounding, freshness, conflicts and refusal behaviour.
 
 ## Quick start
@@ -108,7 +110,7 @@ React + TypeScript UI
         │ REST / validated JSON
 Express API ─── Zod policy boundary
    │                    │
-SQLite audit store   OpenAI web search (optional)
+Neon Postgres audit store   OpenAI web search (optional)
 ```
 
 The app is deliberately local-first: a recruiter can clone and verify it immediately. Live generation uses web search and structured output; deterministic demo data keeps the portfolio demo reliable.
